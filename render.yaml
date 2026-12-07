@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: lucky-traders-gst-bookkeeping
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /
+    disk:
+      name: lucky-traders-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_PHONE
+        value: "917330740324"
+      - key: DB_PATH
+        value: "/var/data/lucky_traders.db"
+      - key: VERIFY_TOKEN
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: GRAPH_VERSION
+        value: "v23.0"
